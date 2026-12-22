@@ -35,7 +35,7 @@ describe("Devin provider", () => {
               "devin",
               "acp",
             ],
-            env: {},
+            env: { ELECTRON_RUN_AS_NODE: "1" },
           },
         },
       });

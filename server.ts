@@ -21,7 +21,12 @@ const acpBridgeOptions = {
     displayName: "Devin",
     command: process.execPath,
     args: [acpShimPath, "devin", "acp"],
-    env: {},
+    // BB's provider bridge strips ELECTRON_RUN_AS_NODE from child envs.
+    // Inside BB's desktop host process.execPath is the Electron binary, so
+    // without this flag it starts a second app instance and exits instead of
+    // running the shim as Node. Restore it for both model discovery and
+    // ACP sessions.
+    env: { ELECTRON_RUN_AS_NODE: "1" },
   },
   acpDialect: "generic",
 };
